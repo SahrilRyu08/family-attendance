@@ -7,28 +7,39 @@ import 'core/network/api_client.dart';
 import 'features/authentication/data/repositories/auth_repository.dart';
 import 'features/authentication/presentation/viewmodels/auth_viewmodel.dart';
 import 'features/authentication/presentation/views/login_screen.dart';
-
 import 'features/dashboard/presentation/views/dashboard_screen.dart';
+import 'features/members/data/repositories/member_repository.dart';
+import 'features/members/presentation/viewmodels/member_viewmodel.dart';
+
 
 void main() {
   final apiClient = ApiClient();
   final authRepository = AuthRepository(apiClient);
+  final memberRepository = MemberRepository(apiClient);
 
   runApp(
-    MultiProvider(
-      providers: [
-        Provider<ApiClient>.value(
-          value: apiClient,
-        ),
-        Provider<AuthRepository>.value(
-          value: authRepository,
-        ),
-        ChangeNotifierProvider<AuthViewModel>(
-          create: (_) => AuthViewModel(authRepository),
-        ),
-      ],
-      child: const FamilyAttendanceApp(),
-    ),
+      MultiProvider(
+        providers: [
+          Provider<ApiClient>.value(value: apiClient),
+
+          Provider<AuthRepository>.value(
+            value: authRepository,
+          ),
+
+          Provider<MemberRepository>.value(
+            value: memberRepository,
+          ),
+
+          ChangeNotifierProvider(
+            create: (_) => AuthViewModel(authRepository),
+          ),
+
+          ChangeNotifierProvider(
+            create: (_) => MemberViewModel(memberRepository),
+          ),
+        ],
+        child: const FamilyAttendanceApp(),
+      )
   );
 }
 

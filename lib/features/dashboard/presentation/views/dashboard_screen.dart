@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../authentication/presentation/viewmodels/auth_viewmodel.dart';
+import '../../../members/presentation/viewmodels/member_viewmodel.dart';
+import '../../../members/presentation/views/members_screen.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
@@ -10,6 +12,7 @@ class DashboardScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final user = context.watch<AuthViewModel>().currentUser;
+
 
     return Scaffold(
       appBar: AppBar(
@@ -32,6 +35,7 @@ class DashboardScreen extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
+
               const Icon(
                 Icons.account_circle,
                 size: 80,
@@ -60,6 +64,33 @@ class DashboardScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 28),
+
+              // Menu Manajemen Anggota
+              if (user?.roles.contains('FAMILY_ADMIN') ?? false)
+                Card(
+                  child: ListTile(
+                    leading: const Icon(
+                      Icons.groups,
+                      color: Color(0xFF2E7D32),
+                    ),
+                    title: const Text('Manajemen Anggota'),
+                    subtitle: const Text(
+                      'Tambah, lihat, ubah, dan hapus anggota keluarga',
+                    ),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const MembersScreen(),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+
+              const SizedBox(height: 16),
+
               const Text(
                 'Authentication successful.\n'
                     'Dashboard module will be developed next.',
