@@ -1,0 +1,26 @@
+import 'auth_user.dart';
+
+class AuthResponse {
+  final String accessToken;
+  final String tokenType;
+  final int expiresIn;
+  final AuthUser user;
+
+  const AuthResponse({
+    required this.accessToken,
+    required this.tokenType,
+    required this.expiresIn,
+    required this.user,
+  });
+
+  factory AuthResponse.fromJson(Map<String, dynamic> json) {
+    return AuthResponse(
+      accessToken: json['accessToken'] as String,
+      tokenType: json['tokenType'] as String? ?? 'Bearer',
+      expiresIn: json['expiresIn'] as int? ?? 900,
+      user: AuthUser.fromJson(
+        Map<String, dynamic>.from(json['user']),
+      ),
+    );
+  }
+}
